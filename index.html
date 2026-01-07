@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snappy BDR Annual Performance Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --snappy-purple: #B5218D;
+      --snappy-dark-purple: #8B1A6D;
+      --snappy-light-purple: #D462B5;
+      --snappy-pink: #E91E8C;
+      --light-gray: #f8f9fa;
+      --border-gray: #e9ecef;
+      --text-dark: #2C3E50;
+      --text-gray: #6c757d;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, var(--snappy-purple) 0%, var(--snappy-dark-purple) 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(181, 33, 141, 0.3);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--snappy-purple) 0%, var(--snappy-dark-purple) 100%);
+      color: white;
+      padding: 30px;
+      text-align: center;
+      position: relative;
+    }
+
+    .logo-container {
+      display: inline-block;
+      width: 80px;
+      height: 80px;
+      background: white;
+      border-radius: 15px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+
+    .logo {
+      width: 100%;
+      height: 100%;
+      background: var(--snappy-purple);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .logo-s {
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+    }
+
+    .logo-star {
+      position: absolute;
+      top: 10px;
+      right: -5px;
+      color: white;
+      font-size: 16px;
+    }
+
+    .header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.5em;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .header .subtitle {
+      font-size: 1.1em;
+      opacity: 0.9;
+      font-weight: 400;
+    }
+
+    .employee-info {
+      background: var(--light-gray);
+      padding: 25px 30px;
+      border-bottom: 2px solid var(--border-gray);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .info-field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .info-field label {
+      font-size: 0.9em;
+      color: var(--text-gray);
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .info-field input {
+      padding: 10px 14px;
+      border: 2px solid var(--border-gray);
+      border-radius: 8px;
+      font-size: 1em;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.3s;
+    }
+
+    .info-field input:focus {
+      outline: none;
+      border-color: var(--snappy-purple);
+    }
+
+    .content {
+      padding: 30px;
+    }
+
+    .pillar {
+      margin-bottom: 30px;
+      border: 2px solid var(--border-gray);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .pillar:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(181, 33, 141, 0.15);
+    }
+
+    .pillar-header {
+      background: linear-gradient(135deg, var(--snappy-purple) 0%, var(--snappy-dark-purple) 100%);
+      color: white;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pillar-header h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.3em;
+      font-weight: 600;
+    }
+
+    .pillar-score {
+      background: white;
+      color: var(--snappy-purple);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 1.1em;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .section {
+      padding: 24px;
+      background: var(--light-gray);
+      border-bottom: 1px solid var(--border-gray);
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    .section h3 {
+      color: var(--text-dark);
+      margin-bottom: 18px;
+      font-size: 1.15em;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+    }
+
+    .metric {
+      background: white;
+      padding: 18px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-gray);
+      transition: all 0.3s;
+    }
+
+    .metric:hover {
+      border-color: var(--snappy-purple);
+      box-shadow: 0 4px 12px rgba(181, 33, 141, 0.1);
+    }
+
+    .metric-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .metric-name {
+      font-weight: 600;
+      color: var(--text-dark);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .metric-points {
+      color: var(--snappy-purple);
+      font-size: 0.9em;
+      font-weight: 600;
+    }
+
+    .metric-input {
+      display: grid;
+      grid-template-columns: 1fr 150px 100px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .metric-input select {
+      padding: 10px;
+      border: 2px solid var(--border-gray);
+      border-radius: 8px;
+      background: white;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.3s;
+      cursor: pointer;
+    }
+
+    .metric-input select:hover {
+      border-color: var(--snappy-purple);
+    }
+
+    .metric-input select:focus {
+      outline: none;
+      border-color: var(--snappy-purple);
+    }
+
+    .metric-input input[type="number"] {
+      padding: 10px;
+      border: 2px solid var(--snappy-purple);
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 700;
+      background: rgba(181, 33, 141, 0.05);
+      color: var(--snappy-purple);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .criteria {
+      font-size: 0.85em;
+      color: var(--text-gray);
+      line-height: 1.5;
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    .summary {
+      background: linear-gradient(135deg, var(--snappy-purple) 0%, var(--snappy-dark-purple) 100%);
+      color: white;
+      padding: 35px;
+      border-radius: 12px;
+      margin-top: 35px;
+    }
+
+    .summary h2 {
+      margin-bottom: 25px;
+      font-size: 2em;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+    }
+
+    .score-display {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    .score-item {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 18px;
+      border-radius: 12px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .score-label {
+      font-size: 0.95em;
+      opacity: 0.95;
+      margin-bottom: 8px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .score-value {
+      font-size: 2.2em;
+      font-weight: 800;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .grade-display {
+      background: white;
+      color: var(--text-dark);
+      padding: 25px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .grade {
+      font-size: 3.5em;
+      font-weight: 800;
+      margin-bottom: 12px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .grade-description {
+      font-size: 1.3em;
+      color: var(--text-gray);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .feedback-section {
+      margin-top: 35px;
+    }
+
+    .feedback-section > h2 {
+      color: var(--text-dark);
+      margin-bottom: 25px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.8em;
+    }
+
+    .feedback-group {
+      background: white;
+      border: 2px solid var(--border-gray);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .feedback-group h3 {
+      color: var(--snappy-purple);
+      margin-bottom: 18px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+    }
+
+    .feedback-question {
+      margin-bottom: 18px;
+    }
+
+    .feedback-question label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .feedback-question textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid var(--border-gray);
+      border-radius: 8px;
+      resize: vertical;
+      min-height: 90px;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.3s;
+    }
+
+    .feedback-question textarea:focus {
+      outline: none;
+      border-color: var(--snappy-purple);
+    }
+
+    .export-buttons {
+      padding: 25px 30px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      background: var(--light-gray);
+      border-top: 2px solid var(--border-gray);
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--snappy-purple) 0%, var(--snappy-dark-purple) 100%);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(181, 33, 141, 0.4);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--snappy-purple);
+      border: 2px solid var(--snappy-purple);
+    }
+
+    .btn-secondary:hover {
+      background: var(--snappy-purple);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .save-status {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 12px 20px;
+      background: var(--snappy-purple);
+      color: white;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: 1000;
+    }
+
+    .save-status.show {
+      opacity: 1;
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .container {
+        box-shadow: none;
+        border-radius: 0;
+        max-width: 100%;
+      }
+
+      .export-buttons {
+        display: none;
+      }
+
+      .save-status {
+        display: none;
+      }
+
+      .pillar {
+        page-break-before: always;
+        page-break-inside: avoid;
+      }
+
+      .pillar:first-child {
+        page-break-before: auto;
+      }
+
+      .section {
+        page-break-inside: avoid;
+      }
+
+      .metric {
+        page-break-inside: avoid;
+      }
+
+      .summary {
+        page-break-before: always;
+        page-break-inside: avoid;
+      }
+
+      .feedback-section {
+        page-break-before: always;
+      }
+
+      .feedback-group {
+        page-break-inside: avoid;
+        page-break-before: auto;
+      }
+
+      .feedback-group:nth-child(3),
+      .feedback-group:nth-child(4) {
+        page-break-before: always;
+      }
+
+      .header, .employee-info {
+        page-break-inside: avoid;
+        page-break-after: auto;
+      }
+
+      .content {
+        padding: 20px;
+      }
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo-container">
+        <div class="logo">
+          <span class="logo-s">S</span>
+          <span class="logo-star">&#9733;</span>
+        </div>
+      </div>
+      <h1>Annual Performance Review</h1>
+      <div class="subtitle">Full-Cycle Business Development Representative</div>
+    </div>
+
+    <div class="employee-info">
+      <div class="info-grid">
+        <div class="info-field">
+          <label>Employee Name</label>
+          <input type="text" id="employeeName" placeholder="Enter name">
+        </div>
+        <div class="info-field">
+          <label>Review Period</label>
+          <input type="text" id="reviewPeriod" placeholder="e.g., 2024">
+        </div>
+        <div class="info-field">
+          <label>Manager</label>
+          <input type="text" id="managerName" placeholder="Enter manager name">
+        </div>
+        <div class="info-field">
+          <label>Review Date</label>
+          <input type="date" id="reviewDate">
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- PILLAR 1: Revenue Performance & Sales Excellence -->
+      <div class="pillar">
+        <div class="pillar-header">
+          <h2>PILLAR 1: Revenue Performance & Sales Excellence</h2>
+          <span class="pillar-score"><span id="pillar1Score">0</span> / 40</span>
+        </div>
+
+        <div class="section">
+          <h3>Core Revenue Metrics (25 points)</h3>
+
+          <div class="metric">
+            <div class="metric-header">
+              <span class="metric-name">MRR Achievement</span>
+              <span class="metric-points">Max: 15 points</span>
+            </div>
+            <div class="metric-input">
+              <select id="mrr" onchange="updateScores()">
+                <option value="">Select performance level</option>
+                <option value="15">120%+ of target</option>
+                <option value="13">110-119% of target</option>
+                <option value="11">100-109% of target</option>
+                <option value="8">90-99% of target</option>
+                <option value="5">80-89% of target</option>
+                <option value="2">&lt;80% of target</option>
+              </select>
+              <span>Score:</span>
+              <input type="number" id="mrrScore" value="0" readonly>
+            </div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-header">
+              <span class="metric-name">Average Sales Cycle Length</span>
+              <span class="metric-points">Max: 5 points</span>
+            </div>
+            <div class="metric-input">
+              <select id="salesCycle" onchange="updateScores()">
+                <option value="">Select cycle length</option>
+                <option value="5">&lt;2 months</option>
+                <option value="4">2-2.5 months</option>
+                <option value="3">2.5-3 months</option>
+                <option value="2">3-4 months</option>
+                <option value="1">&gt;4 months</option>
+              </select>
+              <span>Score:</span>
+              <input type="number" id="salesCycleScore" value="0" readonly>
+            </div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-header">
+              <span class="metric-name">Win Rate</span>
+              <span class="metric-points">Max: 5 points</span>
+            </div>
+            <div class="metric-input">
+              <select id="winRate" onchange="updateScores()">
+                <option value="">Select win rate</option>
+                <option value="5">&gt;30%</option>
+                <option value="4">25-30%</option>
+                <option value="3">20-25%</option>
+                <option value="2">15-20%</option>
+                <option value="1">&lt;15%</option>
+              </select>
+              <span>Score:</span>
+              <input type="number" id="winRateScore" value="0" readonly>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>Pipeline Development (15 points)</h3>
+
+          <div class="metric">
+            <div class="metric-header">
+              <span class="metric-name">Pipeline Coverage Ratio</span>
+              <span class="metric-points">Max: 4 points</span>
+            </div>
+            <div class="metric-input">
+              <select id="pipelineCoverage" onchange="updateScores()">
+                <option value="">Select coverage ratio</option>
+                <option value="4">3.5x+ coverage</option>
+                <option value="3">3.0-3.5x coverage</option>
+                <option value="2">2.5-3.0x coverage</option>
+                <option value="1">&lt;2.5x coverage</option>
+              </select>
+              <span>Score:</span>
+              <input type="number" id="pipelineCoverageScore" value="0" readonly>
+            </div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-header">
+              <span class="metric-name">New Opportunities Created</span>
+              <span class="metric-points">Max: 4 points</span>
+            </div>
+            <div class="metric-input">
+              <select id="newOpportunities" onchange="updateScores()">
+                <option value="">Select performance level</option>
+                <option value="4">Top 20% of team</option>
+                <option value="3">Top 40% of team</option>
+                <option value="2">Top 60% of team</option>
+                <option value="1">Bottom 40% of team</option>
+              </select>
+              <span>Score:</span>
+              <input type="number" id="newOpportunitiesScore" value="0" readonly>
+            </div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-header">
+              <span class="metric-name">Lead-to-Opportunity Conversion</span>
+              <span class="metric-points">Max: 4 points</span>
+            </div>
+            <div class="metric-input">
+              <select id="leadConversion" onchange="updateScores()">
+                <option value="">Select conversion rate</option>
+                <option value="4">&gt;25%</option>
+                <option value="3">20-25%</option>
+                <option value="2">15-20%</option>
+                <option value="1">&lt;15%</option>
+              </select>
+              <span>Score:</span>
+              <input type="number" id="leadConversionScore" value="0" readonly>
+            </div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-header">
+              <span class="metric-name">Customer Retention Rate</span>
+              <span class="metric-points">Max: 3 points</span>
+            </div>
+            <div class="metric-input">
+              <select id="customerRetention" onchange="updateScores()">
+                <option value="">Select retention rate</option>
+                <option value="3">&gt;95% (no early churn)</option>
+                <option value="2">90-95%</option>
+                <option value="1">85-90%</option>
+                <option value="0">&lt;85%</option>
+              </select>
+              <span>Score:</span>
+              <input type="number" id="customerRetentionScore" value="0" readonly>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PILLAR 2: Leadership & Team Collaboration -->
+      <div class="pillar">
+        <div class="pillar-header">
+          <h2>PILLAR 2: Leadership & Team Collaboration</h2>
+          <span class="pillar-score"><span id="pillar2Score">0</span> / 30</span>
+        </div>
+
+        <div class="section">
+          <h3>Peer Leadership (15 points)</h3>
+
+          <div class="metric">
+            <div class="metric-header">
+              <span class="metric-name">Helps Onboard/Train New BDRs</span>
+              <span class="metric-points">Max: 3 points</span>
+            </div>
+            <div class="metric-input">
+              <select id="onboarding" onchange="updateScores()">
+                <option value="">Select level</option>
+                <option value="3">Regularly helps</option>
+                <option value="2">Sometimes helps</option>
+                <option value="1">Rarely helps</option>
+                <option value="0">Never helps</option>
+              </select>
+              <span>Score:</span>
+              <input type="number" id="onboardingScore" value="0" readonly>
+            </div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-header">
+              <span class="metric-name">Leads Training Sessions/Shares Best Practices</span>
+              <span class="metric-points">Max: 3 points</span>
+            </div>
+            <div class="metric-input">
+              <select id="training" onchange="updateScores()">
+                <option value="">Select level</option>
+                <option value="3">Frequently leads</option>
+                <option value="2">Occasionally leads</option>
+                <option value="1">Rarely leads</option>
+                <option value="0">Never leads</option>
+              </select>
+              <span>Score:</span>
+              <input type="number" id="trainingScore" value="0" readonly>
+            </div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-header">
+              <span class="metric-name">Creates Documented Playbooks/Resources</span>
+              <span class="metric-points">Max: 2 points</span>
+            </div>
+            <div class="metric-input">
+              <select id="playbooks" onchange="updateScores()">
+                <option value="">Select level</option>
+                <option value="2">Multiple resources created</option>
+                <option value="1">Some resources created</option>
+                <option value="0">No resources created</option>
+              </select>
+              <span>Score:</span>
+              <input type="number" id="playbooksScore" value="0" readonly>
+            </div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-header">
+              <span class="metric-name">360° Feedback: "Makes the Team Better"</span>
+              <span class="metric-points">Max: 7 points</span>
+            </div>
+            <div class="metric-input">
+              <select id="teamBetter" onchange="updateScores()">
+                <option value="">Select average rating</option>
+                <option value="7">4.5+ rating</option>
+                <option value="5">4.0-4.4 rating</option>
+                <option value="3">3.5-3.9 rating</option>
+                <option value="1">&lt;3.5 rating</option>
+              </select>
+              <span>Score:</span>
+              <input type="number" id="teamBetterScore" value="0" readonly>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>Collaboration & Culture Fit (15 points)</h3>
+
+          <div class="metric">
+            <div class="metric-header">
+              <span class="metric-name">360° Feedback: "Enjoyable to Work With"</span>
+              <span class="metric-points">Max: 10 points</span>
+            </div>
+            <div class="metric-input">
+              <select id="enjoyable" onchange="updateScores()">
+                <option value="">Select average rating</option>
+                <option value="10">4.5+ rating</option>
+                <option value="8">4.0-4.4 rating</option>
+                <option value="6">3.5-3.9 rating</option>
+                <option value="4">3.0-3.4 rating</option>
+                <option value="2">&lt;3.0 rating</option>
+              </select>
+              <span>Score:</span>
+              <input type="number" id="enjoyableScore" value="0" readonly>
+            </div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-header">
+              <span class="metric-name">Cross-Functional Excellence</span>
+              <span class="metric-points">Max: 5 points</span>
+            </div>
+            <div class="metric-input">
+              <select id="crossFunctional" onchange="updateScores()">
+                <option value="">Select level (sum of activities)</option>
+                <option value="5">All activities (5 points)</option>
+                <option value="4">4 activities</option>
+                <option value="3">3 activities</option>
+                <option value="2">2 activities</option>
+                <option value="1">1 activity</option>
+                <option value="0">No activities</option>
+              </select>
+              <span>Score:</span>
+              <input type="number" id="crossFunctionalScore" value="0" readonly>
+            </div>
+            <div class="criteria">
+              Activities: Customer feedback (2pts), Product demos (1pt), Content collaboration (1pt), CS handoffs (1pt)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PILLAR 3: Sales Craft & Professional Excellence -->
+      <div class="pillar">
+        <div class="pillar-header">
+          <h2>PILLAR 3: Sales Craft & Professional Excellence</h2>
+          <span class="pillar-score"><span id="pillar3Score">0</span> / 20</span>
+        </div>
+
+        <div class="section">
+          <h3>Sales Skills Mastery (12 points)</h3>
+
+          <div class="metric">
+            <div class="metric-header">
+              <span class="metric-name">Discovery & Qualification</span>
+              <span class="metric-points">Max: 4 points</span>
+            </div>
+            <div class="metric-input">
+              <select id="discovery" onchange="updateScores()">
+                <option value="">Select skill level</option>
+                <option value="4">Consistently uncovers pain & budget</option>
+                <option value="3">Usually effective</option>
+                <option value="2">Sometimes effective</option>
+                <option value="1">Needs improvement</option>
+              </select>
+              <span>Score:</span>
+              <input type="number" id="discoveryScore" value="0" readonly>
+            </div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-header">
+              <span class="metric-name">Solution Presentation & Demo</span>
+              <span class="metric-points">Max: 4 points</span>
+            </div>
+            <div class="metric-input">
+              <select id="presentation" onchange="updateScores()">
+                <option value="">Select skill level</option>
+                <option value="4">Expert level customization</option>
+                <option value="3">Strong presentation skills</option>
+                <option value="2">Adequate</option>
+                <option value="1">Needs development</option>
+              </select>
+              <span>Score:</span>
+              <input type="number" id="presentationScore" value="0" readonly>
+            </div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-header">
+              <span class="metric-name">Negotiation & Closing</span>
+              <span class="metric-points">Max: 4 points</span>
+            </div>
+            <div class="metric-input">
+              <select id="negotiation" onchange="updateScores()">
+                <option value="">Select effectiveness</option>
+                <option value="4">Consistently maximizes deal value</option>
+                <option value="3">Good negotiation outcomes</option>
+                <option value="2">Average outcomes</option>
+                <option value="1">Below average</option>
+              </select>
+              <span>Score:</span>
+              <input type="number" id="negotiationScore" value="0" readonly>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>Activity Quality & Consistency (8 points)</h3>
+
+          <div class="metric">
+            <div class="metric-header">
+              <span class="metric-name">Outreach Excellence</span>
+              <span class="metric-points">Max: 4 points</span>
+            </div>
+            <div class="metric-input">
+              <select id="outreach" onchange="updateScores()">
+                <option value="">Select response rate quartile</option>
+                <option value="4">Top quartile</option>
+                <option value="3">Second quartile</option>
+                <option value="2">Third quartile</option>
+                <option value="1">Bottom quartile</option>
+              </select>
+              <span>Score:</span>
+              <input type="number" id="outreachScore" value="0" readonly>
+            </div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-header">
+              <span class="metric-name">CRM Hygiene & Process Adherence</span>
+              <span class="metric-points">Max: 4 points</span>
+            </div>
+            <div class="metric-input">
+              <select id="crmHygiene" onchange="updateScores()">
+                <option value="">Select accuracy level</option>
+                <option value="4">95%+ accuracy, &lt;10% forecast variance</option>
+                <option value="3">90-95% accuracy, 10-20% variance</option>
+                <option value="2">85-90% accuracy, 20-30% variance</option>
+                <option value="1">&lt;85% accuracy, &gt;30% variance</option>
+              </select>
+              <span>Score:</span>
+              <input type="number" id="crmHygieneScore" value="0" readonly>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PILLAR 4: Growth & Innovation -->
+      <div class="pillar">
+        <div class="pillar-header">
+          <h2>PILLAR 4: Growth & Innovation</h2>
+          <span class="pillar-score"><span id="pillar4Score">0</span> / 10</span>
+        </div>
+
+        <div class="section">
+          <h3>Personal Development (5 points)</h3>
+
+          <div class="metric">
+            <div class="metric-header">
+              <span class="metric-name">Skills Advancement</span>
+              <span class="metric-points">Max: 3 points</span>
+            </div>
+            <div class="metric-input">
+              <select id="skillsAdvancement" onchange="updateScores()">
+                <option value="">Select advancement level</option>
+                <option value="3">Multiple certifications & new skills</option>
+                <option value="2">Some certifications or skills</option>
+                <option value="1">Minimal advancement</option>
+                <option value="0">No advancement</option>
+              </select>
+              <span>Score:</span>
+              <input type="number" id="skillsAdvancementScore" value="0" readonly>
+            </div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-header">
+              <span class="metric-name">Goal Achievement</span>
+              <span class="metric-points">Max: 2 points</span>
+            </div>
+            <div class="metric-input">
+              <select id="goalAchievement" onchange="updateScores()">
+                <option value="">Select achievement level</option>
+                <option value="2">All goals achieved</option>
+                <option value="1">Most goals achieved</option>
+                <option value="0">Few/no goals achieved</option>
+              </select>
+              <span>Score:</span>
+              <input type="number" id="goalAchievementScore" value="0" readonly>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>Innovation & Initiative (5 points)</h3>
+
+          <div class="metric">
+            <div class="metric-header">
+              <span class="metric-name">Process Improvements</span>
+              <span class="metric-points">Max: 3 points</span>
+            </div>
+            <div class="metric-input">
+              <select id="processImprovements" onchange="updateScores()">
+                <option value="">Select improvement level</option>
+                <option value="3">Multiple significant improvements</option>
+                <option value="2">Some improvements</option>
+                <option value="1">Minimal improvements</option>
+                <option value="0">No improvements</option>
+              </select>
+              <span>Score:</span>
+              <input type="number" id="processImprovementsScore" value="0" readonly>
+            </div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-header">
+              <span class="metric-name">Market Development</span>
+              <span class="metric-points">Max: 2 points</span>
+            </div>
+            <div class="metric-input">
+              <select id="marketDevelopment" onchange="updateScores()">
+                <option value="">Select development level</option>
+                <option value="2">Opened new segments/partnerships</option>
+                <option value="1">Some market development</option>
+                <option value="0">No market development</option>
+              </select>
+              <span>Score:</span>
+              <input type="number" id="marketDevelopmentScore" value="0" readonly>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Section -->
+      <div class="summary">
+        <h2>Performance Summary</h2>
+        <div class="score-display">
+          <div class="score-item">
+            <div class="score-label">Pillar 1: Revenue</div>
+            <div class="score-value"><span id="summaryPillar1">0</span> / 40</div>
+          </div>
+          <div class="score-item">
+            <div class="score-label">Pillar 2: Leadership</div>
+            <div class="score-value"><span id="summaryPillar2">0</span> / 30</div>
+          </div>
+          <div class="score-item">
+            <div class="score-label">Pillar 3: Sales Craft</div>
+            <div class="score-value"><span id="summaryPillar3">0</span> / 20</div>
+          </div>
+          <div class="score-item">
+            <div class="score-label">Pillar 4: Growth</div>
+            <div class="score-value"><span id="summaryPillar4">0</span> / 10</div>
+          </div>
+        </div>
+
+        <div class="grade-display">
+          <div class="score-label">Total Score</div>
+          <div class="score-value" style="color: #2C3E50; margin-bottom: 20px;"><span id="totalScore">0</span> / 100</div>
+          <div class="grade" id="gradeDisplay">-</div>
+          <div class="grade-description" id="gradeDescription">Complete the review to see grade</div>
+        </div>
+      </div>
+
+      <!-- 360 Feedback Section -->
+      <div class="feedback-section">
+        <h2>360° Feedback Notes</h2>
+
+        <div class="feedback-group">
+          <h3>Peer BDR Feedback</h3>
+          <div class="feedback-question">
+            <label>How effectively does employee collaborate on accounts?</label>
+            <textarea id="feedback1" placeholder="Enter feedback..."></textarea>
+          </div>
+          <div class="feedback-question">
+            <label>Does employee make you better at your job? How?</label>
+            <textarea id="feedback2" placeholder="Enter feedback..."></textarea>
+          </div>
+          <div class="feedback-question">
+            <label>What's employee's superpower? What needs work?</label>
+            <textarea id="feedback3" placeholder="Enter feedback..."></textarea>
+          </div>
+        </div>
+
+        <div class="feedback-group">
+          <h3>Cross-Functional Partner Feedback</h3>
+          <div class="feedback-question">
+            <label>How well does employee communicate customer needs?</label>
+            <textarea id="feedback4" placeholder="Enter feedback..."></textarea>
+          </div>
+          <div class="feedback-question">
+            <label>Does employee add value beyond just closing deals?</label>
+            <textarea id="feedback5" placeholder="Enter feedback..."></textarea>
+          </div>
+        </div>
+
+        <div class="feedback-group">
+          <h3>Management Assessment</h3>
+          <div class="feedback-question">
+            <label>Is employee ready for increased responsibility?</label>
+            <textarea id="feedback6" placeholder="Enter feedback..."></textarea>
+          </div>
+          <div class="feedback-question">
+            <label>What's employee's trajectory potential?</label>
+            <textarea id="feedback7" placeholder="Enter feedback..."></textarea>
+          </div>
+          <div class="feedback-question">
+            <label>Culture add or culture drain?</label>
+            <textarea id="feedback8" placeholder="Enter feedback..."></textarea>
+          </div>
+        </div>
+
+        <div class="feedback-group">
+          <h3>Development Plan & Next Steps</h3>
+          <div class="feedback-question">
+            <label>Key areas for improvement</label>
+            <textarea id="feedback9" placeholder="Enter 2-3 growth areas..."></textarea>
+          </div>
+          <div class="feedback-question">
+            <label>SMART goals for next review period</label>
+            <textarea id="feedback10" placeholder="Enter specific, measurable goals..."></textarea>
+          </div>
+          <div class="feedback-question">
+            <label>Career path discussion notes</label>
+            <textarea id="feedback11" placeholder="Enter career development discussion..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="export-buttons">
+      <button class="btn btn-primary" onclick="saveData()">Save Review</button>
+      <button class="btn btn-secondary" onclick="exportToPDF()">Export as PDF</button>
+      <button class="btn btn-secondary" onclick="clearData()">Clear All</button>
+    </div>
+  </div>
+
+  <div class="save-status" id="saveStatus">Review Saved!</div>
+
+  <script>
+    // Set today's date as default
+    document.getElementById('reviewDate').valueAsDate = new Date();
+
+    function updateScores() {
+      // Update individual scores
+      const metrics = [
+        'mrr', 'salesCycle', 'winRate', 'pipelineCoverage', 'newOpportunities',
+        'leadConversion', 'customerRetention', 'onboarding', 'training', 'playbooks',
+        'teamBetter', 'enjoyable', 'crossFunctional', 'discovery', 'presentation',
+        'negotiation', 'outreach', 'crmHygiene', 'skillsAdvancement', 'goalAchievement',
+        'processImprovements', 'marketDevelopment'
+      ];
+
+      metrics.forEach(metric => {
+        const select = document.getElementById(metric);
+        const scoreField = document.getElementById(metric + 'Score');
+        if (select && scoreField) {
+          scoreField.value = select.value || 0;
+        }
+      });
+
+      // Calculate pillar scores
+      const pillar1Score =
+        parseInt(document.getElementById('mrrScore').value || 0) +
+        parseInt(document.getElementById('salesCycleScore').value || 0) +
+        parseInt(document.getElementById('winRateScore').value || 0) +
+        parseInt(document.getElementById('pipelineCoverageScore').value || 0) +
+        parseInt(document.getElementById('newOpportunitiesScore').value || 0) +
+        parseInt(document.getElementById('leadConversionScore').value || 0) +
+        parseInt(document.getElementById('customerRetentionScore').value || 0);
+
+      const pillar2Score =
+        parseInt(document.getElementById('onboardingScore').value || 0) +
+        parseInt(document.getElementById('trainingScore').value || 0) +
+        parseInt(document.getElementById('playbooksScore').value || 0) +
+        parseInt(document.getElementById('teamBetterScore').value || 0) +
+        parseInt(document.getElementById('enjoyableScore').value || 0) +
+        parseInt(document.getElementById('crossFunctionalScore').value || 0);
+
+      const pillar3Score =
+        parseInt(document.getElementById('discoveryScore').value || 0) +
+        parseInt(document.getElementById('presentationScore').value || 0) +
+        parseInt(document.getElementById('negotiationScore').value || 0) +
+        parseInt(document.getElementById('outreachScore').value || 0) +
+        parseInt(document.getElementById('crmHygieneScore').value || 0);
+
+      const pillar4Score =
+        parseInt(document.getElementById('skillsAdvancementScore').value || 0) +
+        parseInt(document.getElementById('goalAchievementScore').value || 0) +
+        parseInt(document.getElementById('processImprovementsScore').value || 0) +
+        parseInt(document.getElementById('marketDevelopmentScore').value || 0);
+
+      // Update display
+      document.getElementById('pillar1Score').textContent = pillar1Score;
+      document.getElementById('pillar2Score').textContent = pillar2Score;
+      document.getElementById('pillar3Score').textContent = pillar3Score;
+      document.getElementById('pillar4Score').textContent = pillar4Score;
+
+      document.getElementById('summaryPillar1').textContent = pillar1Score;
+      document.getElementById('summaryPillar2').textContent = pillar2Score;
+      document.getElementById('summaryPillar3').textContent = pillar3Score;
+      document.getElementById('summaryPillar4').textContent = pillar4Score;
+
+      const totalScore = pillar1Score + pillar2Score + pillar3Score + pillar4Score;
+      document.getElementById('totalScore').textContent = totalScore;
+
+      // Determine grade
+      let grade, description;
+      if (totalScore >= 95) {
+        grade = 'S';
+        description = 'Exceptional - Promotion Candidate';
+        document.getElementById('gradeDisplay').style.color = '#FFD700';
+      } else if (totalScore >= 85) {
+        grade = 'A';
+        description = 'Exceeds Expectations';
+        document.getElementById('gradeDisplay').style.color = '#28a745';
+      } else if (totalScore >= 70) {
+        grade = 'B';
+        description = 'Meets Expectations';
+        document.getElementById('gradeDisplay').style.color = '#007bff';
+      } else if (totalScore >= 50) {
+        grade = 'C';
+        description = 'Needs Improvement';
+        document.getElementById('gradeDisplay').style.color = '#ffc107';
+      } else if (totalScore > 0) {
+        grade = 'D';
+        description = 'Unsatisfactory';
+        document.getElementById('gradeDisplay').style.color = '#dc3545';
+      } else {
+        grade = '-';
+        description = 'Complete the review to see grade';
+        document.getElementById('gradeDisplay').style.color = '#6c757d';
+      }
+
+      document.getElementById('gradeDisplay').textContent = grade;
+      document.getElementById('gradeDescription').textContent = description;
+
+      // Auto-save after changes
+      autoSave();
+    }
+
+    function autoSave() {
+      if (window.autoSaveTimer) {
+        clearTimeout(window.autoSaveTimer);
+      }
+      window.autoSaveTimer = setTimeout(() => {
+        saveData(true);
+      }, 2000);
+    }
+
+    function saveData(isAutoSave = false) {
+      try {
+        const data = {
+          employeeInfo: {
+            name: document.getElementById('employeeName').value || '',
+            period: document.getElementById('reviewPeriod').value || '',
+            manager: document.getElementById('managerName').value || '',
+            date: document.getElementById('reviewDate').value || ''
+          },
+          scores: {},
+          feedback: {}
+        };
+
+        // Collect all scores
+        const selects = document.querySelectorAll('select');
+        selects.forEach(select => {
+          if (select && select.id) {
+            data.scores[select.id] = select.value || '';
+          }
+        });
+
+        // Collect all feedback with IDs
+        for (let i = 1; i <= 11; i++) {
+          const textarea = document.getElementById('feedback' + i);
+          if (textarea) {
+            data.feedback['feedback' + i] = textarea.value || '';
+          }
+        }
+
+        // Save to localStorage
+        localStorage.setItem('snappyPerformanceReview', JSON.stringify(data));
+
+        if (!isAutoSave) {
+          showSaveStatus('Review Saved Successfully!');
+        }
+      } catch (error) {
+        console.error('Error saving data:', error);
+        if (!isAutoSave) {
+          showSaveStatus('Error saving. Please try again.');
+        }
+      }
+    }
+
+    function showSaveStatus(message) {
+      const status = document.getElementById('saveStatus');
+      status.textContent = message;
+      status.classList.add('show');
+      setTimeout(() => {
+        status.classList.remove('show');
+      }, 3000);
+    }
+
+    function loadData() {
+      try {
+        const savedData = localStorage.getItem('snappyPerformanceReview');
+        if (savedData) {
+          const data = JSON.parse(savedData);
+
+          // Load employee info
+          if (data.employeeInfo) {
+            document.getElementById('employeeName').value = data.employeeInfo.name || '';
+            document.getElementById('reviewPeriod').value = data.employeeInfo.period || '';
+            document.getElementById('managerName').value = data.employeeInfo.manager || '';
+            document.getElementById('reviewDate').value = data.employeeInfo.date || '';
+          }
+
+          // Load scores
+          if (data.scores) {
+            Object.keys(data.scores).forEach(key => {
+              const element = document.getElementById(key);
+              if (element) {
+                element.value = data.scores[key] || '';
+              }
+            });
+          }
+
+          // Load feedback
+          if (data.feedback) {
+            Object.keys(data.feedback).forEach(key => {
+              const element = document.getElementById(key);
+              if (element) {
+                element.value = data.feedback[key] || '';
+              }
+            });
+          }
+
+          updateScores();
+        }
+      } catch (error) {
+        console.error('Error loading data:', error);
+      }
+    }
+
+    function clearData() {
+      if (confirm('Are you sure you want to clear all data? This cannot be undone.')) {
+        try {
+          localStorage.removeItem('snappyPerformanceReview');
+
+          // Clear all inputs
+          document.querySelectorAll('input[type="text"], input[type="date"]').forEach(input => {
+            input.value = '';
+          });
+
+          // Reset date to today
+          document.getElementById('reviewDate').valueAsDate = new Date();
+
+          // Clear all selects
+          document.querySelectorAll('select').forEach(select => {
+            select.selectedIndex = 0;
+          });
+
+          // Clear all textareas
+          document.querySelectorAll('textarea').forEach(textarea => {
+            textarea.value = '';
+          });
+
+          updateScores();
+          showSaveStatus('All data cleared!');
+        } catch (error) {
+          console.error('Error clearing data:', error);
+          showSaveStatus('Error clearing data.');
+        }
+      }
+    }
+
+    function exportToPDF() {
+      // Save current data first
+      saveData(true);
+
+      // Use browser's print dialog which can save as PDF
+      window.print();
+
+      // Show instructions
+      setTimeout(() => {
+        showSaveStatus('Select "Save as PDF" in the print dialog');
+      }, 500);
+    }
+
+    // Add event listeners for auto-save
+    document.querySelectorAll('input, textarea').forEach(element => {
+      element.addEventListener('input', autoSave);
+    });
+
+    // Load saved data on page load
+    window.addEventListener('load', function() {
+      loadData();
+    });
+
+    // Save before leaving page
+    window.addEventListener('beforeunload', function() {
+      saveData(true);
+    });
+  </script>
+</body>
+</html>
